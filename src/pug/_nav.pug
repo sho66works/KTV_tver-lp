@@ -1,0 +1,18 @@
+nav.ktv-lp-nav 
+  //- ロゴとサイト名：ページ先頭へのリンク
+  a.brand(href="#top")
+    img.kantele-logo(src=`${assets.base}images/logo.png` alt="カンテレ")
+    h1.title
+      | カンテレ名作コレクション
+  //- 狭い画面ではハンバーガーメニューで開閉する（広い画面では表示しない）
+  button.menu-btn(type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="メニューを開く")
+    span.menu-btn__bar(aria-hidden="true")
+  .menu-area#nav-menu
+    ul.menu
+      li: a(href="#top" aria-current="true") ホーム
+      li: a(href="#drama") ドラマ
+      li: a(href="#anime") アニメ
+      li: a(href="#howto") お気に入り登録の方法
+    div.btn-area
+      a.tver-btn&attributes(extLink(tverUrl('nav')))
+        | TVerでさくっと見る

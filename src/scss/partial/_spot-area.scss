@@ -1,0 +1,230 @@
+// ===== イチオシ枠 =====
+@use "mixin" as *;
+
+.spot-area {
+  margin-top: 32px;
+  padding: 0 var(--gut);
+
+  // 直後のスライダーとの間隔
+  & + .row {
+    margin-top: 32px;
+  }
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 40px);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: clamp(16px, 2.4vw, 28px);
+    border-radius: 16px;
+    background: var(--color-bg-gray);
+
+    @include sm {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__media {
+    overflow: hidden;
+    border-radius: 10px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto; // img の height 属性（360）を打ち消して、16:9 の比率で高さを決める
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  // 「イチオシ ANIME」
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-gray);
+  }
+
+  &__badge {
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    letter-spacing: 0.04em;
+  }
+
+  &__title {
+    font-size: clamp(24px, 2.6vw, 32px);
+    font-weight: 900;
+    line-height: 1.3;
+    color: var(--color-black);
+  }
+
+  &__period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-gray);
+  }
+
+  &__tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--color-black);
+    color: var(--color-white);
+    font-size: 11px;
+  }
+
+  // 地上波の放送情報
+  &__notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px 2px 2px;
+    border-radius: 999px;
+    background: var(--color-accent-light);
+    color: var(--color-accent-dark);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    &.is-label-only {
+      padding: 0;
+      background: none;
+    }
+
+    &.is-text-only {
+      padding-left: 10px;
+    }
+  }
+
+  &__notice-label {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  &__desc {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--color-gray);
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px 0 18px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: filter 0.2s, transform 0.15s;
+
+    &::before {
+      @include icon($icon-play, 18px);
+    }
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+// ===== スマートフォン =====
+@include sm {
+  .spot-area {
+    margin-top: 24px;
+    padding: 0 16px;
+
+    & + .row {
+      margin-top: 24px;
+    }
+
+    &__inner {
+      gap: 10px;
+      padding: 12px 12px 16px;
+      border-radius: 14px;
+    }
+
+    &__media {
+      border-radius: 8px;
+    }
+
+    &__body {
+      gap: 10px;
+    }
+
+    &__label {
+      margin-top: 4px;
+      font-size: 11px;
+    }
+
+    &__badge {
+      padding: 2px 8px;
+    }
+
+    &__title {
+      font-size: 22px;
+    }
+
+    &__period {
+      font-size: 12px;
+    }
+
+    &__tag {
+      font-size: 10px;
+    }
+
+    &__notice {
+      font-size: 11px;
+    }
+
+    &__notice-label {
+      font-size: 9px;
+    }
+
+    &__desc {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    &__btn {
+      justify-content: center;
+      align-self: stretch;
+      margin-top: 2px;
+      font-size: 16px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-area__btn {
+    transition: none;
+  }
+}

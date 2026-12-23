@@ -1,0 +1,27 @@
+// ===== ページ全体の基本設定 =====
+@use "mixin" as *;
+
+html {
+  // ページ内リンクで移動したとき、固定ナビの下に見出しが隠れないようにする
+  // （ナビの高さ＋少しの余白）
+  scroll-padding-top: calc(64px + 16px);
+
+  @include sp {
+    scroll-padding-top: calc(52px + 16px); // 狭い画面はナビが低い
+  }
+
+  // なめらかにスクロール（動きを減らす設定の人には適用しない）
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+a {
+  color: var(--color-black);
+}

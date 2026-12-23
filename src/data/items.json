@@ -1,0 +1,447 @@
+{
+  "items": {
+    "unmet": {
+      "title": "アンメット　ある脳外科医の日記",
+      "image": "unmet.jpg",
+      "url": "https://tver.jp/episodes/epyi56mukr",
+      "description": "不慮の事故で過去2年分の記憶を失い、新しい記憶も一晩で消えてしまう脳外科医・川内ミヤビ。毎朝日記を読み返して一日を始める彼女が、アメリカ帰りの脳外科医・三瓶との出会いをきっかけに、再び医師として患者と向き合っていく医療ヒューマンドラマ。",
+      "period": "12/7〜3/31",
+      "notice": {
+        "label": "地上波",
+        "text": "新シーズン 1/4（月）〜"
+      },
+      "badge": "イチオシ",
+      "schedule": [
+        {
+          "from": "2027-03-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/srwy1lb14d"
+        }
+      ]
+    },
+    "ginga": {
+      "title": "銀河の一票",
+      "image": "ginga.jpg",
+      "url": "https://tver.jp/episodes/epfiv4zeyh",
+      "description": "与党幹事長の父のもとで秘書を務めてきた星野茉莉は、ある告発文をきっかけに職も家も失う。偶然出会ったスナックのママ・月岡あかりを東京都知事にするため、選挙参謀として二人で挑む50日間の選挙エンターテインメント。",
+      "period": "9/18〜2/28",
+      "award": {
+        "badge": "民放連賞 最優秀賞",
+        "text": "2026年 日本民間放送連盟賞 テレビドラマ部門 最優秀賞"
+      },
+      "schedule": [
+        {
+          "from": "2027-02-28T23:59:00+09:00",
+          "url": "https://tver.jp/series/srrkc0o6aw"
+        }
+      ]
+    },
+    "otto": {
+      "title": "夫に間違いありません",
+      "image": "otto.jpg",
+      "url": "https://tver.jp/series/srny5zdcay",
+      "description": "おでん屋を切り盛りしながら行方不明の夫を探していた朝比聖子。川で見つかった遺体を夫だと認め保険金を受け取るが、1年後、死んだはずの夫が目の前に現れる。子どもたちの暮らしを守るための選択が、家族の日常をむしばんでいくヒューマンサスペンス。",
+      "period": "1/1〜2/28"
+    },
+    "marriage": {
+      "title": "マリッジトキシン",
+      "image": "marriage.jpg",
+      "url": "https://tver.jp/series/srjxeqhfon",
+      "description": "一流の殺し屋・下呂は、凄腕結婚詐欺師・城崎をアドバイザーに、人生初の超難関ミッション『婚活』をスタート！目指すは最高の結婚…殺し屋×結婚詐欺師の最強バディが挑む、なんでもアリの婚活アクションコメディ！",
+      "period": "1/1〜1/7",
+      "tag": "1週間限定",
+      "notice": {
+        "label": "地上波",
+        "text": "第2期 1/5（火）〜"
+      },
+      "badge": "イチオシ",
+      "spotNotice": "第2期 1/5（火）よる11時〜放送"
+    },
+    "atom": {
+      "title": "GO!GO!アトム",
+      "image": "atom.jpg",
+      "url": "https://tver.jp/episodes/eprrrwow52",
+      "description": "アトム、スズ、アトニャンの “チームアトム” が 地球環境に起こる様々なミッションに挑むコメディ＆アクションシリーズ。",
+      "period": "12/19〜1/31",
+      "schedule": [
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/sr8c85h8z2"
+        }
+      ]
+    },
+    "shizuku": {
+      "title": "神の雫",
+      "image": "kaminoshizuku.jpg",
+      "url": "https://tver.jp/series/srwyt4weit",
+      "description": "世界的ワイン評論家・神咲豊多香がこの世を去り、時価120億円を超えるワインコレクションが遺された。その遺言状には、彼が選んだ偉大なる12本のワイン“十二使徒”とその頂点に立つ幻の1本“神の雫”を、銘柄および生産年まで言い当てた者に遺産のすべてを譲り渡すと記されていた。",
+      "period": "12/25〜12/31",
+      "tag": "1週間限定",
+      "schedule": [
+        {
+          "from": "2026-12-25T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/ep75te1at3"
+        },
+        {
+          "from": "2026-12-31T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "tokumei": {
+      "title": "トクメイ！　警視庁特別会計係",
+      "image": "tokumei.jpg",
+      "url": "https://tver.jp/episodes/ep9dqepmj2",
+      "description": "経費削減の“特命”を帯び、警視庁のお荷物所轄・万町署へ送り込まれた特別会計係の警察官・一円。数字には強いが極度の不運体質の彼女が、経費にうるさい自分を煙たがる刑事たちとぶつかりながら、お金の流れから事件の真相に迫る警察エンターテインメント。",
+      "period": "12/1〜1/31",
+      "schedule": [
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/sr0dlo0mrv"
+        }
+      ]
+    },
+    "crisis": {
+      "title": "CRISIS　公安機動捜査隊特捜班",
+      "image": "crisis.jpg",
+      "url": "https://tver.jp/episodes/epxmy1jcdy",
+      "description": "テロリスト、政治家、新興宗教、軍事スパイ——国家を揺るがす脅威に立ち向かう公安の精鋭チーム・特捜班。刻々と迫るタイムリミットの中、それぞれの正義と苦悩を抱えた隊員たちの戦いを描く、金城一紀原案・脚本の本格アクション。",
+      "period": "12/4〜1/31",
+      "schedule": [
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/srsjo0vea0"
+        }
+      ]
+    },
+    "mountain": {
+      "title": "マウンテンドクター",
+      "image": "mountain.jpg",
+      "url": "https://tver.jp/episodes/epcn685vpy",
+      "description": "長野県松本市で育った整形外科医・宮本歩は、山での病気やけがに対応する山岳医療チーム「MMT」に加わることに。さまざまな思いを抱える患者や仲間と向き合いながら成長していく姿を、北アルプスを舞台に壮大なスケールで描く山岳医療ドラマ。",
+      "period": "12/7〜3/31",
+      "schedule": [
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/sr5tt56ur0"
+        }
+      ]
+    },
+    "white": {
+      "title": "ドクターホワイト",
+      "image": "white.jpg",
+      "url": "https://tver.jp/episodes/epelxjup3e",
+      "description": "早朝の公園で、白衣一枚の姿で倒れていた記憶喪失の女性・白夜。社会の常識はまるでないのに、医師も舌を巻く知識と診断力で次々と誤診を正していく。彼女はいったい何者なのか——。クセの強い医師たちと挑む、一話完結の診断医療ミステリー。",
+      "period": "12/7〜3/31",
+      "schedule": [
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/srwb9e75mp"
+        }
+      ]
+    },
+    "perfect": {
+      "title": "パーフェクトワールド",
+      "image": "perfect.jpg",
+      "url": "https://tver.jp/episodes/ep3rn6xyyp",
+      "description": "大学時代の事故で車いす生活となり、恋愛をあきらめていた建築士・鮎川樹。高校の同級生・川奈つぐみとの再会をきっかけに、閉ざしていた心が少しずつ開いていく。相手を想うほどにすれ違う2人の行く末を描く、有賀リエ原作のラブストーリー。",
+      "period": "12/11〜1/31",
+      "schedule": [
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/srfa9apdu1"
+        }
+      ]
+    },
+    "bokutachi": {
+      "title": "僕たちがやりました",
+      "image": "bokutachi.jpg",
+      "url": "https://tver.jp/series/sr1rgswqb0",
+      "description": "“そこそこ”の毎日を送っていた高校生4人組。仲間をやられた仕返しに向かいの不良高校へ仕掛けたちょっとしたイタズラが、まさかの爆破事件に発展。容疑者になってしまった彼らが選んだのは“逃げる”ことだった——。ハラハラの青春逃亡サスペンス。",
+      "period": "12/25〜1/31",
+      "schedule": [
+        {
+          "from": "2026-12-25T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/epb8sek9su"
+        },
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "matsunaga": {
+      "title": "リビングの松永さん",
+      "image": "matsunaga.jpg",
+      "url": "https://tver.jp/series/sr4n0em62b",
+      "description": "ひょんなことからシェアハウスで暮らすことになった17歳の女子高生・美己。そこで出会ったのは、ぶっきらぼうで恋に不器用な29歳のグラフィックデザイナー・松永さんだった。衝突したり助け合ったりしながら距離を縮めていく、年の差ラブコメディー。",
+      "period": "12/25〜1/31",
+      "schedule": [
+        {
+          "from": "2026-12-25T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/ep0flkc2ea"
+        },
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "siren": {
+      "title": "サイレーン　刑事×彼女×完全悪女",
+      "image": "siren.jpg",
+      "url": "https://tver.jp/series/srjnhabesq",
+      "description": "同じ署の先輩で年上の恋人でもある刑事とバディを組む若手刑事。関係がばれたら即異動という秘密を抱えながら、猟奇事件の陰で警察をあざ笑う美しき“完全悪女”を追う。恋人に忍び寄る危険から彼女を守れるのか——。山崎紗也夏原作のサスペンス。",
+      "period": "1/1〜2/28",
+      "schedule": [
+        {
+          "from": "2027-01-01T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/epwwm49e44"
+        },
+        {
+          "from": "2027-02-28T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "monster": {
+      "title": "モンスター",
+      "image": "monster.jpg",
+      "url": "https://tver.jp/series/sr6sfbw303",
+      "description": "高校3年生で司法試験に一発合格しながら、法曹界に進まず暮らしてきた神波亮子。ある日突然弁護士として働き始めた彼女は、常識にも感情にもとらわれず、裁判をゲームのように勝ち抜いていく。令和ならではの問題に切り込むリーガル・エンターテインメント。",
+      "period": "1/1〜2/28"
+    },
+    "davinci": {
+      "title": "メディカルチーム レディ・ダ・ヴィンチの診断",
+      "image": "davinci.jpg",
+      "url": "https://tver.jp/episodes/ep1anotf4m",
+      "description": "患者の命を救う“最後の砦”となるべく集まった女性医師たち。彼女たちが解き明かすのは、“原因不明の病の謎”。そして、そこに隠された“患者たちの悩み”。医師として、人として、時にぶつかり合いながらも患者に真摯に向き合う彼女たちが、どう真相を掴み、どのように患者に寄り添い、時に辛い現実と対峙する勇気をもたらすのか？観た人々も、人生の様々な局面において前向きに生きるヒントをもらえる、未だかつてない爽快な医療ミステリードラマ！",
+      "period": "1/1〜2/28"
+    },
+    "kekkon": {
+      "title": "結婚できない男",
+      "image": "kekkon.jpg",
+      "url": "https://tver.jp/episodes/ep64pez693",
+      "description": "神様がこの世に男と女を創り、悪魔がそれを夫婦にする…。”恋愛も結婚も自分には必要ない！”と言いつつも、心の底では寂しさを感じながら自分のライフスタイルを貫いていた偏屈な主人公・桑野信介。ある出会いを通じて、自分にとってどんな結婚が幸せなのかを模索していく姿を切なくもコミカルに描く。",
+      "period": "1/1〜2/28"
+    },
+    "kyuketsuki": {
+      "title": "ちゃんと吸えない吸血鬼ちゃん",
+      "image": "kyuketsuki.jpg",
+      "url": "https://tver.jp/series/srxbcip6hs",
+      "description": "転校生の石川月菜は吸血鬼。実は血を吸うのがめっちゃ下手！？新感覚甘やかし餌付けコメディ。",
+      "period": "12/25〜12/31",
+      "tag": "1週間限定",
+      "schedule": [
+        {
+          "from": "2026-12-25T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/eph6ppz8cs"
+        },
+        {
+          "from": "2026-12-31T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "kashiwada": {
+      "title": "顔に出ない柏田さんと顔に出る太田君",
+      "image": "kashiwada.jpg",
+      "url": "https://tver.jp/series/srsan1ew3g",
+      "description": "何があっても顔に出ない女子中学生・柏田さんと、めちゃくちゃ顔に出てしまう同級生の太田君。柏田さんと太田君と、クラスメイトたちのほのぼのラブコメ。",
+      "period": "12/25〜12/31",
+      "tag": "1週間限定",
+      "schedule": [
+        {
+          "from": "2026-12-25T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/ephrmtfehc"
+        },
+        {
+          "from": "2026-12-31T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "yusha": {
+      "title": "勇者刑に処す 懲罰勇者9004隊刑務記録",
+      "image": "yusha.jpg",
+      "url": "https://tver.jp/series/sr3acbuo0w",
+      "description": "勇者とは、この世で最悪の刑罰である。大罪を犯した者が「勇者」となり、魔王と戦う刑罰を科されるのだ。《女神》と契約を交わしたザイロは、絶望的な世界で熾烈な闘争と陰謀の渦中に身を投じていく。",
+      "period": "12/25〜12/31",
+      "tag": "1週間限定",
+      "schedule": [
+        {
+          "from": "2026-12-25T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/ep0inr5mu0"
+        },
+        {
+          "from": "2026-12-31T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "himekishi": {
+      "title": "姫騎士は蛮族の嫁",
+      "image": "himekishi.jpg",
+      "url": "https://tver.jp/series/srun9ksh3l",
+      "description": "王国最強と名高い“姫騎士”セラフィーナ・ド・ラヴィラントは、熾烈を極める東方征伐にて蛮族に敗れ、捕虜となってしまう。姫騎士 vs. 蛮族王、元敵同士が紡ぐ異世界婚姻譚、開幕。",
+      "period": "12/25〜12/31",
+      "tag": "1週間限定",
+      "schedule": [
+        {
+          "from": "2026-12-25T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/ep46lcagfk"
+        },
+        {
+          "from": "2026-12-31T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "kimikoe": {
+      "title": "キミと越えて恋になる",
+      "image": "kimikoe.jpg",
+      "url": "https://tver.jp/series/sr4cl38if3",
+      "description": "20XX年、人間社会にほんの少し混じる獣人という生き物。そんな獣人と人間が共存する町に住む高校生・万理のクラスに、獣人の特例生・繋がやって来た。種族を越えたふたりの恋の行方はどうなる──？",
+      "period": "1/1〜1/7",
+      "tag": "1週間限定",
+      "schedule": [
+        {
+          "from": "2027-01-01T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/epykrjmi9p"
+        },
+        {
+          "from": "2027-01-07T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "ghost": {
+      "title": "ゴーストコンサート : missing Songs",
+      "image": "ghost.jpg",
+      "url": "https://tver.jp/series/sroqkppu08",
+      "description": "2045年、歌が禁じられた世界——。音楽を創造し、奏でることは人間の代わりに音楽アプリ《MiucS》がその全てを担っていた。",
+      "period": "1/1〜1/7",
+      "tag": "1週間限定",
+      "schedule": [
+        {
+          "from": "2027-01-01T00:00:00+09:00",
+          "url": "https://tver.jp/episodes/epcjia2vt6"
+        },
+        {
+          "from": "2027-01-07T23:59:00+09:00",
+          "url": ""
+        }
+      ]
+    },
+    "dara": {
+      "title": "令和のダラさん",
+      "image": "dara.jpg",
+      "url": "https://tver.jp/series/srvxdhqpw9",
+      "description": "山奥の集落に、立ち入りを固く禁じられてきた“忌み地”がある。怪しげな様相の祠が佇むその場所は、踏み入れば祟られ、命を落とすことすらあるという。令和が生んだ新感覚オカルト＆コメディ、いざ開幕！",
+      "period": "1/1〜1/7",
+      "tag": "1週間限定"
+    },
+    "ashita": {
+      "title": "明日の約束",
+      "image": "ashita.jpg",
+      "description": "藍沢日向は高校のスクールカウンセラー。学校や家庭の問題に悩む生徒の心のケアに生活をささげる。背後に“毒親”とも言える過干渉な母親とのいびつな関係に悩んで育ってきた経験があったからだ。ある男子生徒から、好きです…と告白されるが、その翌日に彼は不可解な死を遂げてしまう。誰が彼を死なせたのか…。彼がいなくなった世界では“犯人探し”が始まる。すると、彼が抱えていた“闇”が次々と明らかになり、原因究明に動く日向を次第に追い込んでいく。",
+      "period": "12/11〜1/31",
+      "url": "https://tver.jp/episodes/ep5ow2nc3y",
+      "schedule": [
+        {
+          "from": "2027-01-31T23:59:00+09:00",
+          "url": "https://tver.jp/series/sr16ngqq46"
+        }
+      ]
+    }
+  },
+  "sliders": {
+    "drama": {
+      "title": "ドラマ",
+      "en": "DRAMA",
+      "label": "ドラマ",
+      "variant": "detail",
+      "items": [
+        {
+          "id": "otto"
+        },
+        {
+          "id": "monster"
+        },
+        {
+          "id": "white"
+        },
+        {
+          "id": "unmet",
+          "showBadge": true
+        },
+        {
+          "id": "ginga"
+        },
+        {
+          "id": "crisis"
+        },
+        {
+          "id": "mountain"
+        },
+        {
+          "id": "ashita"
+        },
+        {
+          "id": "perfect"
+        },
+        {
+          "id": "bokutachi"
+        },
+        {
+          "id": "matsunaga"
+        },
+        {
+          "id": "siren"
+        },
+        {
+          "id": "tokumei"
+        }
+      ]
+    },
+    "anime": {
+      "title": "アニメ",
+      "en": "ANIME",
+      "label": "アニメ",
+      "variant": "detail",
+      "accent": true,
+      "items": [
+        {
+          "id": "atom"
+        },
+        {
+          "id": "shizuku"
+        },
+        {
+          "id": "dara"
+        },
+        {
+          "id": "himekishi"
+        },
+        {
+          "id": "yusha"
+        },
+        {
+          "id": "marriage",
+          "showBadge": true
+        },
+        {
+          "id": "kimikoe"
+        },
+        {
+          "id": "ghost"
+        },
+        {
+          "id": "kashiwada"
+        },
+        {
+          "id": "kyuketsuki"
+        }
+      ]
+    }
+  }
+}

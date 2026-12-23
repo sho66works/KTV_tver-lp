@@ -1,0 +1,482 @@
+@use "mixin" as *;
+
+// ===== セクション =====
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  & + & {
+    margin-top: 32px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    padding: 0 var(--gut);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--color-black);
+  }
+
+  &__en {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-gray);
+  }
+  &__en--accent {
+    color: var(--color-accent);
+  }
+}
+
+// ===== スライダー =====
+.slide {
+  position: relative;
+
+  &__list {
+    display: flex;
+    align-items: flex-start; // 説明文を開いても他のカードが伸びない
+    gap: 16px;
+    margin: 0;
+    padding: 8px var(--gut) 12px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gut);
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__btn {
+    position: absolute;
+    // サムネイルの縦中央（上余白 + カード幅 × 9/16 ÷ 2）
+    top: calc(8px + var(--card-w) * 9 / 32);
+    translate: 0 -50%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-white);
+    color: var(--color-black);
+    box-shadow: 0 2px 10px rgb(var(--color-shadow) / 0.18);
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.2s;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    &:hover {
+      background: var(--color-bg-gray);
+    }
+
+    // 前へ：普段は隠し、ホバー・フォーカス時に表示
+    &--prev {
+      left: max(4px, var(--gut) - 22px);
+      opacity: 0;
+
+      @media (hover: none) {
+        display: none;
+      }
+    }
+
+    // 次へ：常に表示・大きめ・揺れて「続きがある」ことを伝える
+    &--next {
+      right: max(10px, var(--gut) - 22px); // 揺れ幅(6px)の分だけ内側に
+      width: 52px;
+      height: 52px;
+      animation: slide-nudge 1.4s ease-in-out infinite;
+
+      &:hover {
+        animation-play-state: paused;
+      }
+    }
+  }
+
+  &:hover &__btn--prev,
+  &__btn--prev:focus-visible {
+    opacity: 1;
+  }
+}
+
+// 「次へ」の矢印：広い画面は「›」、狭い画面は「→」
+.slide__btn .icon-arrow-long {
+  display: none;
+}
+
+@keyframes slide-nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(6px); }
+}
+
+// ===== カード =====
+.card {
+  flex: 0 0 var(--card-w);
+  scroll-snap-align: start;
+
+  &__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--color-bg-gray);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  // 作品名の上のラベル（イチオシ・受賞）
+  &__labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin: 10px 2px 0;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: var(--color-black);
+    color: var(--color-white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+
+    &--accent {
+      background: var(--color-accent);
+    }
+  }
+
+  &__award-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px 3px 7px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+    color: var(--color-gold-black);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+
+  // 作品名の下の受賞の説明
+  &__award-text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 4px 2px 0;
+    color: var(--color-gold-dark);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  &__award-badge svg,
+  &__award-text svg {
+    flex: none;
+  }
+
+  &__award-text svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  &__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: auto;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-white) 92%, transparent);
+    color: var(--color-black);
+    box-shadow: 0 2px 8px rgb(var(--color-shadow) / 0.2);
+    opacity: 0;
+    transition: opacity 0.2s;
+
+    svg {
+      margin-left: 3px; // 三角形の見た目上の中心合わせ
+    }
+  }
+
+  &__title {
+    display: -webkit-box;
+    margin: 10px 2px 0;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--color-black);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &__labels + &__title {
+    margin-top: 6px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 4px 2px 0;
+  }
+
+  &__desc {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-gray);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    &.is-open {
+      display: block;
+    }
+  }
+
+  &__more {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-accent);
+    cursor: pointer;
+
+    &::after {
+      content: "▾";
+      margin-left: 2px;
+    }
+
+    &[aria-expanded="true"]::after {
+      content: "▴";
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 2px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-gray);
+  }
+
+  &__notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px 2px 2px;
+    border-radius: 999px;
+    background: var(--color-accent-light);
+    color: var(--color-accent-dark);
+    font-size: 11px;
+    line-height: 1.5;
+
+    &.is-label-only {
+      padding: 0;
+      background: none;
+    }
+
+    &.is-text-only {
+      padding-left: 10px;
+    }
+  }
+
+  &__notice-label {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
+  &__tag {
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--color-black);
+    color: var(--color-white);
+    font-size: 11px;
+  }
+}
+
+// ホバー・キーボード操作時：浮き上がり＋再生アイコン
+.card__link:hover,
+.card__link:focus-visible {
+  .card__media {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(var(--color-shadow) / 0.16);
+  }
+
+  .card__play {
+    opacity: 1;
+  }
+}
+
+// ===== 狭い画面：スマホ用の表示 =====
+// ナビがハンバーガーメニューに変わる幅（$bp-sp）で切り替える
+@include sp {
+  .row {
+    & + & {
+      margin-top: 24px;
+    }
+
+    &__title {
+      font-size: 18px;
+      gap: 8px;
+    }
+
+    &__en {
+      font-size: 11px;
+    }
+  }
+
+  .slide {
+    &__list {
+      gap: 12px;
+      padding: 4px var(--gut) 8px;
+    }
+
+    // 前へは出さず、次へだけ
+    &__btn--prev {
+      display: none;
+    }
+
+    &__btn--next {
+      top: calc(4px + var(--card-w) * 9 / 32);
+      right: 8px;
+      width: 44px;
+      height: 44px;
+      box-shadow: 0 3px 12px rgb(var(--color-shadow) / 0.22);
+      animation-name: slide-nudge-sp;
+
+      svg {
+        display: none;
+      }
+
+      .icon-arrow-long {
+        display: block;
+      }
+    }
+  }
+
+  .card {
+    &__labels {
+      margin-top: 8px;
+    }
+
+    &__badge {
+      font-size: 10px;
+    }
+
+    &__award-badge {
+      font-size: 11px;
+
+      svg {
+        width: 13px;
+        height: 13px;
+      }
+    }
+
+    &__award-text {
+      margin-top: 3px;
+      font-size: 10px;
+
+      svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    &__play {
+      width: 44px;
+      height: 44px;
+    }
+
+    &__title {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    &__labels + &__title {
+      margin-top: 5px;
+    }
+
+    &__period {
+      font-size: 11px;
+    }
+
+    &__notice {
+      font-size: 10px;
+    }
+
+    &__notice-label {
+      font-size: 8px;
+    }
+
+    &__tag {
+      font-size: 10px;
+    }
+  }
+}
+
+@keyframes slide-nudge-sp {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(5px); }
+}
+
+// ===== 動きを減らす設定の端末 =====
+@media (prefers-reduced-motion: reduce) {
+  .slide__list {
+    scroll-behavior: auto;
+  }
+
+  .slide__btn--next {
+    animation: none;
+  }
+
+  .card__media {
+    transition: none;
+  }
+}

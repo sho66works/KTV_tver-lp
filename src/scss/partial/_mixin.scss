@@ -1,0 +1,49 @@
+@use "sass:math";
+
+$root-font-size: 16;
+
+@mixin font-rem($font-size-px, $root: $root-font-size) {
+  font-size: math.div($font-size-px, $root) * 1rem;
+}
+
+// ===== アイコン =====
+// マークアップを増やさずに ::before / ::after で表示する
+// 色は文字色（currentColor）に合わせて変わる
+$icon-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'/%3E%3C/svg%3E");
+$icon-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2.5'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E");
+$icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+
+@mixin icon($icon, $size) {
+  content: "";
+  flex: none;
+  width: $size;
+  height: $size;
+  background: currentColor;
+  mask: $icon center / contain no-repeat;
+}
+
+// ===== ブレイクポイント =====
+// この幅以下で、ナビがハンバーガーメニューに、スライダーがスマホ用の表示に切り替わる
+// （ナビの項目が1行に収まらなくなる幅）
+$bp-sp: 960px;
+
+@mixin sp {
+  @media (max-width: $bp-sp) {
+    @content;
+  }
+}
+
+// この幅以下で、ヒーロー・イチオシ枠・お気に入り登録の方法などがスマホ用の1列の表示になる
+$bp-sm: 720px;
+
+@mixin sm {
+  @media (max-width: $bp-sm) {
+    @content;
+  }
+}
+
+@mixin pc {
+  @media (min-width: $bp-sp + 1) {
+    @content;
+  }
+}

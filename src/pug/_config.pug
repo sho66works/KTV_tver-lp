@@ -1,0 +1,76 @@
+-
+  const page = {
+    url: 'https://www.ktv.jp/tver-lp/',
+    title: 'カンテレ名作コレクション',
+    description: 'カンテレ人気ドラマ/アニメをTVerで無料配信中。冬休みにあの名作ドラマを、もう一度。',
+    ogDescription: 'カンテレ人気ドラマ/アニメをTVerで無料配信中。冬休みにあの名作ドラマを、もう一度。',
+    ogImage: 'https://www.ktv.jp/common/img/global/ogp/ico_sns.jpg',
+    ogImageAlt: 'カンテレ名作コレクション',
+    siteName: 'カンテレ名作コレクション',
+    themeColor: '#ffffff',
+  };
+
+  // 運営者情報（構造化データ用）
+  const org = {
+    name: '関西テレビ放送',
+    url: 'https://www.ktv.jp/',
+    logo: 'https://www.ktv.jp/common/img/global/logo_kantele.png',
+  };
+
+  // ファイルの置き場所
+  const assets = {
+    base: './',                            // index.html から見た相対パス（どの場所に置いても表示できる）
+    heroImage: 'images/items/unmet.jpg', // ファーストビュー画像（ヒーローの作品画像。不要なら空文字 ''）
+    fontUrl: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap',
+  };
+
+  // 飛び先（自社・GA4で計測するサイト）
+  const targetUrl = 'https://tver.jp/specials/ktv_collection26/drama26_1207';
+
+  // GA4用のパラメータ（全リンク共通）
+  const utm = {
+    utm_source: 'tver_link_lp',
+    utm_medium: 'referral',
+    utm_campaign: 'tver_program_promo',
+  };
+
+  // URLにUTMパラメータを付ける。content はリンクを置いた場所（utm_content）
+  // 例：withUtm('https://tver.jp/…', 'footer')
+  //   → https://tver.jp/…?utm_source=ktv_lp&utm_medium=referral&utm_campaign=winter2026&utm_content=footer
+  // URLが '#' や空のとき（仮のリンク）は何も付けずにそのまま返す
+  function withUtm(url, content) {
+    if (!url || url.startsWith('#')) return url;
+    const [base, hash] = url.split('#');
+    const params = Object.entries({ ...utm, utm_content: content })
+      .filter(([, value]) => value)
+      .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+      .join('&');
+    return `${base}${base.includes('?') ? '&' : '?'}${params}${hash ? `#${hash}` : ''}`;
+  }
+
+  // 特集ページへのリンク
+  // 例：tverUrl('nav') / tverUrl('footer')
+  const tverUrl = (content) => withUtm(targetUrl, content);
+
+  // 外部サイトへのリンクの属性（新しいタブで開く）
+  // 例：a&attributes(extLink(tverUrl('nav')))
+  //   → <a href="…" target="_blank" rel="noopener">
+  // 自社のGA4で計測する飛び先なので noreferrer は付けない
+  // URLが '#' や空のとき（仮のリンク）は、新しいタブにしない
+  function extLink(url) {
+    if (!url || url.startsWith('#')) return { href: url };
+    return { href: url, target: '_blank', rel: 'noopener' };
+  }
+
+  // 作品へのリンクの属性。切り替え予定（item.schedule）は「日時とURLの組」の並びで、
+  // 日時を過ぎた行のうち、いちばん新しい行のURLを使う（URLが空欄の行は、通常のURLに戻す）
+  // ビルド時点のリンク先を href に、これから先の予定を data-schedule に書き出し、日時になったら main.js が差し替える
+  function itemLink(item, content) {
+    const rows = (item.schedule || [])
+      .map(({ from, url }) => ({ from, url: withUtm(url || item.url, content) }))
+      .sort((a, b) => Date.parse(a.from) - Date.parse(b.from));
+    const past = rows.filter(({ from }) => Date.parse(from) <= Date.now());
+    const future = rows.slice(past.length);
+    const now = past.length ? past[past.length - 1].url : withUtm(item.url, content);
+    return { ...extLink(now), ...(future.length ? { 'data-schedule': future } : {}) };
+  }

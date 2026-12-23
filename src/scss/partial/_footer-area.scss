@@ -1,0 +1,35 @@
+// ===== フッター =====
+@use "mixin" as *;
+
+.footer-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 40px var(--gut);
+  text-align: center;
+
+  // 注意書きとコピーライト
+  &__note {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--color-gray);
+
+    small {
+      font-size: inherit;
+    }
+  }
+
+  @include sm {
+    gap: 14px;
+    padding: 32px 16px 24px;
+
+    .feature-btn {
+      width: 100%;
+    }
+
+    &__note {
+      font-size: 11px;
+    }
+  }
+}

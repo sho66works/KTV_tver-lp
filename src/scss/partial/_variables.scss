@@ -1,0 +1,30 @@
+// ===== 共通の変数 =====
+@use "mixin" as *;
+
+// 色を変えるときは、ここの値だけを書き換えれば全体に反映されます。
+:root {
+  // --- 色 ---
+  --color-black: #1e2226;        // 本文・見出しの文字、黒い帯やバッジの背景
+  --color-gray: #5f656b;         // 補足の文字（説明文・配信期間など）
+  --color-white: #fff;           // ページ・カードの背景、色付きの背景に乗る文字
+  --color-bg-gray: #f4f6f8;      // 薄いグレーの背景（ヒーロー・イチオシ枠など）
+  --color-line: #e3e6ea;         // 区切り線・カードの枠線
+  --color-line-dark: #c9ced4;    // 白いボタンの枠線、ナビの区切り線
+  --color-accent: #0878ba;       // アクセント（ボタン・バッジ・ANIMEの見出しなど）
+  --color-accent-light: #e6f1f9; // アクセントの薄い背景（地上波の情報・特集ページの帯）
+  --color-accent-dark: #0b5c8e;  // 薄い背景の上に乗るアクセントの文字
+  --color-gold: #d4a72c;         // 受賞バッジの背景（グラデーションの濃い側）
+  --color-gold-light: #f8dc85;   // 受賞バッジの背景（グラデーションの明るい側）
+  --color-gold-dark: #7a5a00;    // 受賞の説明の文字
+  --color-gold-black: #3a2a00;   // 受賞バッジの文字
+  --color-shadow: 30 34 38;      // 影の色（RGBの数値。rgb(var(--color-shadow) / 0.2) の形で使う）
+
+  // --- レイアウト ---
+  --gut: clamp(16px, 4vw, 48px);       // 左右の余白（画面幅に応じて可変）
+  --card-w: clamp(220px, 20vw, 280px); // カード幅（画面幅に応じて可変）
+
+  // 狭い画面（ナビがハンバーガーメニューになる幅）はカード幅を固定
+  @include sp {
+    --card-w: 240px;
+  }
+}

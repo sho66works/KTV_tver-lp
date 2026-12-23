@@ -1,0 +1,296 @@
+// ===== ヒーロー =====
+@use "mixin" as *;
+
+.hero-area {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-bottom: 36px; // 下の「ドラマ」との間隔
+  // 背景は画面幅いっぱい、中身は最大1280pxで中央寄せ
+  padding-block: clamp(28px, 4vw, 48px);
+  padding-inline: max(var(--gut), (100% - 1280px) / 2);
+  background: var(--color-bg-gray);
+
+  @include sm {
+    grid-template-columns: 1fr;
+  }
+
+  // ===== 左：キャッチコピー =====
+  > .title-area {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .stickynote-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stickynote {
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+
+    &.black { background: var(--color-black); }
+    &.blue  { background: var(--color-accent); }
+  }
+
+  > .title-area > .title {
+    margin: 0;
+    font-size: clamp(28px, 3.6vw, 46px);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--color-black);
+
+    // 「TVerで無料配信中」は途中で改行させない
+    > span:last-child {
+      white-space: nowrap;
+    }
+
+    .blue {
+      color: var(--color-accent);
+    }
+  }
+
+  .tver-logo {
+    display: inline-block;
+    width: auto;
+    height: 0.85em;
+    margin-right: 0.12em;
+    vertical-align: -0.08em;
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--color-gray);
+  }
+
+  .btn-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tver-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 26px 0 20px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: filter 0.2s, transform 0.15s;
+
+    &::before {
+      @include icon($icon-play, 20px);
+    }
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-gray);
+
+    &::before {
+      @include icon($icon-calendar, 16px);
+    }
+  }
+
+  // ===== 右：イチオシ作品 =====
+  .image-area {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover .item-image,
+    &:focus-visible .item-image {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgb(var(--color-shadow) / 0.18);
+    }
+  }
+
+  .item-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--color-white);
+    box-shadow: 0 6px 24px rgb(var(--color-shadow) / 0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+  }
+
+  // イチオシバッジ（作品名の上）
+  .item-badge {
+    margin-bottom: 2px;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: var(--color-black);
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .item-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 2px 0;
+
+    p {
+      margin: 0;
+    }
+
+    // 作品名と配信期間
+    .title-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      align-self: stretch;
+    }
+
+    .meta-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--color-black);
+    }
+
+    .meta-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-gray);
+    }
+
+    // 地上波のお知らせ（2つ目の p）
+    p:nth-of-type(2) {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 2px 10px 2px 2px;
+      border-radius: 999px;
+      background: var(--color-accent-light);
+      color: var(--color-accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+
+      span:first-child {
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--color-accent);
+        color: var(--color-white);
+        font-size: 10px;
+        letter-spacing: 0.06em;
+      }
+    }
+
+    // あらすじ
+    p:last-child {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--color-gray);
+    }
+  }
+}
+
+// ===== スマートフォン：1列にして、作品カードを見出しとボタンの間に入れる =====
+// マークアップはそのままで、左側の箱（.title-area）を解いて並び順だけ変える
+@include sm {
+  .hero-area {
+    gap: 14px;
+    padding: 24px 16px 28px;
+
+    > .title-area {
+      display: contents;
+    }
+
+    .stickynote-area { order: 1; gap: 6px; }
+    > .title-area > .title { order: 2; font-size: 28px; line-height: 1.32; }
+    .subtitle { order: 3; font-size: 14px; }
+    .image-area { order: 4; margin-top: 4px; }
+    .btn-area { order: 5; margin-top: 4px; }
+    .note { order: 6; justify-content: center; font-size: 12px; }
+
+    .stickynote {
+      padding: 3px 9px;
+      font-size: 11px;
+    }
+
+    .tver-btn {
+      justify-content: center;
+      width: 100%;
+      min-height: 50px;
+      padding: 0 20px;
+    }
+
+    .item-image {
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgb(var(--color-shadow) / 0.12);
+    }
+
+    .item-badge {
+      font-size: 11px;
+    }
+
+    .item-meta {
+      padding-top: 10px;
+
+      // 作品名と配信期間を縦に並べる
+      .title-area {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .meta-title { font-size: 16px; }
+      .meta-note  { font-size: 11px; }
+      p:nth-of-type(2) { margin-top: 2px; font-size: 11px; }
+      p:nth-of-type(2) span:first-child { font-size: 9px; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-area .item-image,
+  .hero-area .tver-btn,
+  .ktv-lp-nav .tver-btn {
+    transition: none;
+  }
+}

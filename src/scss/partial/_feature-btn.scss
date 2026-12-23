@@ -1,0 +1,61 @@
+// ===== TVer特集ページへのボタン（帯・フッターで共通） =====
+@use "mixin" as *;
+
+.feature-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px 0 20px;
+  border: 1.5px solid var(--color-line-dark);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.15s;
+
+  &::after {
+    @include icon($icon-chevron, 16px);
+  }
+
+  &:hover {
+    background: var(--color-bg-gray);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &__logo {
+    display: block;
+    width: auto;
+    height: 22px;
+  }
+}
+
+// スマートフォン：少し小さめ（幅いっぱいにするかは置き場所の側で決める）
+@include sm {
+  .feature-btn {
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    font-size: 15px;
+
+    &::after {
+      width: 14px;
+      height: 14px;
+    }
+
+    &__logo {
+      height: 20px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-btn {
+    transition: none;
+  }
+}

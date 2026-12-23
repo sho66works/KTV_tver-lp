@@ -1,0 +1,20 @@
+doctype html
+include _config.pug
+//- 作品データ（items・sliders）は src/data/items.json。gulpfile.js の pug タスクで渡している
+include _mixins.pug
+
+html(lang="ja")
+  head
+    include _head.pug
+
+  body
+    main
+      include _nav.pug
+      include _hero-area.pug
+      +slide('drama')
+      include _cta-area.pug
+      +spot('marriage', { badge: 'イチオシ', en: 'ANIME' })
+      +slide('anime')
+      include _howto-area.pug
+
+    include _footer-area.pug

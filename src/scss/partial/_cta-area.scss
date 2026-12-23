@@ -1,0 +1,20 @@
+// ===== 特集ページへの帯 =====
+@use "mixin" as *;
+
+.cta-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 32px;
+  padding: 32px var(--gut);
+  background: var(--color-accent-light);
+
+  @include sm {
+    margin-top: 24px;
+    padding: 24px 16px;
+
+    .feature-btn {
+      width: 100%;
+    }
+  }
+}

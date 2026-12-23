@@ -1,0 +1,257 @@
+// ===== お気に入り登録の方法 =====
+@use "mixin" as *;
+
+// 上の案内（「人気ドラマ・アニメを続々配信！」）
+.howto-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: min(1280px, 100% - var(--gut) * 2);
+  margin: 32px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-line);
+  text-align: center;
+
+  @include sm {
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+
+  // 改行は狭い画面だけ（案内文は1行に収まらなくなる幅から）
+  br {
+    display: none;
+  }
+
+  &__title br {
+    @include sm {
+      display: inline;
+    }
+  }
+
+  &__text br {
+    @include sp {
+      display: inline;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 900;
+    line-height: 1.4;
+    color: var(--color-black);
+
+    @include sm {
+      font-size: 19px;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: var(--color-gray);
+
+    @include sm {
+      font-size: 13px;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+  }
+}
+
+.howto-area {
+  margin-top: 32px;
+  padding: 0 var(--gut);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: 16px;
+    background: var(--color-bg-gray);
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--color-black);
+
+    svg {
+      flex: none;
+      color: var(--color-accent);
+    }
+  }
+
+  &__lead {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--color-gray);
+  }
+
+  // 幅に応じて 3列 → 2列 → 1列 に自動で切り替わる
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+}
+
+.step {
+  counter-increment: step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 22px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-white);
+
+  &__figure {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+    border-radius: 8px;
+    background: var(--color-bg-gray);
+
+    // 手順番号（ol の順番から自動で付く）
+    &::before {
+      content: counter(step);
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: var(--color-white);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    img {
+      display: block;
+      width: 160px;
+      height: 160px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--color-black);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--color-gray);
+  }
+}
+
+// ===== スマートフォン：手順はイラストと説明を横に並べたカードにする =====
+@include sm {
+  .howto-area {
+    margin-top: 24px;
+    padding: 0 16px;
+
+    &__inner {
+      gap: 14px;
+      padding: 18px 12px;
+      border-radius: 14px;
+    }
+
+    &__head {
+      gap: 4px;
+      padding: 0 4px;
+    }
+
+    &__title {
+      gap: 6px;
+      font-size: 18px;
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    &__lead {
+      font-size: 12px;
+    }
+
+    &__steps {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+
+  // 左にイラスト、右に見出しと説明（上下中央）
+  .step {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    gap: 4px 12px;
+    padding: 10px 14px 10px 10px;
+
+    &__figure {
+      grid-row: 1 / -1;
+      align-self: center;
+      padding: 6px 0;
+
+      &::before {
+        top: 6px;
+        left: 6px;
+        width: 24px;
+        height: 24px;
+        font-size: 13px;
+      }
+
+      img {
+        width: 96px;
+        height: 96px;
+      }
+    }
+
+    &__title {
+      grid-row: 2;
+      font-size: 15px;
+    }
+
+    &__text {
+      grid-row: 3;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+  }
+}

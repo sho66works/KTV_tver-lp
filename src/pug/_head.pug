@@ -1,0 +1,57 @@
+-
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.title,
+    description: page.description,
+    url: page.url,
+    publisher: {
+      '@type': 'Organization',
+      name: org.name,
+      url: org.url,
+      logo: org.logo,
+    },
+  };
+
+meta(charset="utf-8")
+meta(name="viewport" content="width=device-width, initial-scale=1")
+
+//- セキュリティ：外部サイトへ送るURL情報を最小限にする
+meta(name="referrer" content="strict-origin-when-cross-origin")
+
+//- SEO
+title= page.title
+meta(name="description" content=page.description)
+link(rel="canonical" href=page.url)
+
+//- OGP（SNS・広告でシェアされたときの表示）
+meta(property="og:type" content="website")
+meta(property="og:title" content=page.title)
+meta(property="og:description" content=page.ogDescription)
+meta(property="og:url" content=page.url)
+meta(property="og:image" content=page.ogImage)
+meta(property="og:image:alt" content=page.ogImageAlt)
+meta(property="og:site_name" content=page.siteName)
+meta(property="og:locale" content="ja_JP")
+meta(name="twitter:card" content="summary_large_image")
+
+//- アイコン・テーマ
+link(rel="icon" href=`${org.url}favicon.ico` sizes="32x32")
+link(rel="apple-touch-icon" href=`${org.url}apple-touch-icon.png`)
+meta(name="theme-color" content=page.themeColor)
+
+//- 外部フォント
+link(rel="preconnect" href="https://fonts.googleapis.com")
+link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+link(rel="stylesheet" href=assets.fontUrl)
+
+//- ファーストビュー画像を優先して読み込む（設定が空なら出力しない）
+if assets.heroImage
+  link(rel="preload" href=`${assets.base}${assets.heroImage}` as="image" fetchpriority="high")
+
+//- CSS / JS
+link(rel="stylesheet" href=`${assets.base}css/style.css`)
+script(src=`${assets.base}js/main.js` defer)
+
+//- 構造化データ
+script(type="application/ld+json") !{JSON.stringify(jsonLd, null, 2)}

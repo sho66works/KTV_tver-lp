@@ -1,0 +1,277 @@
+// ===== グローバルナビ =====
+@use "mixin" as *;
+
+.ktv-lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+  height: 64px;
+  padding: 0 var(--gut);
+  border-bottom: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-white) 96%, transparent);
+  backdrop-filter: blur(8px);
+
+  // ロゴとサイト名（ページ先頭へのリンク）
+  .brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 14px;
+    color: var(--color-black);
+    text-decoration: none;
+  }
+
+  // ロゴ
+  .kantele-logo {
+    display: block;
+    flex: none;
+    width: auto;
+    height: 30px;
+  }
+
+  // サイト名（ロゴとの間に縦線）
+  .title {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--color-black);
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      width: 1px;
+      height: 18px;
+      background: var(--color-line-dark);
+    }
+  }
+
+  // メニューとボタンのまとまり（広い画面では箱を作らず、ナビの横並びに加わる）
+  .menu-area {
+    display: contents;
+  }
+
+  // メニュー
+  .menu {
+    display: flex;
+    flex: 1;
+    gap: 22px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-gray);
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+
+      &:hover {
+        border-bottom-color: var(--color-line-dark);
+        color: var(--color-black);
+      }
+
+      // 現在地（スクロール位置に合わせてJSで切り替え）
+      &[aria-current="true"] {
+        border-bottom-color: var(--color-accent);
+        color: var(--color-black);
+      }
+    }
+  }
+
+  // TVerで見るボタン
+  .btn-area {
+    flex: none;
+  }
+
+  .tver-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: filter 0.2s, transform 0.15s;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  // ハンバーガーボタン（広い画面では隠す）
+  .menu-btn {
+    display: none;
+  }
+
+  // ===== 狭い画面：ハンバーガーメニュー =====
+  @include sp {
+    gap: 10px;
+    height: 52px;
+    padding: 0 16px;
+
+    .kantele-logo {
+      height: 24px;
+    }
+
+    .brand {
+      gap: 12px;
+    }
+
+    .title {
+      gap: 10px;
+      font-size: 13px;
+
+      &::before {
+        height: 16px;
+      }
+    }
+
+    .menu-btn {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin: 0 -10px 0 auto;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--color-black);
+      cursor: pointer;
+
+      &:active {
+        background: var(--color-bg-gray);
+      }
+    }
+
+    // 三本線（開いているときは×）
+    .menu-btn__bar,
+    .menu-btn__bar::before,
+    .menu-btn__bar::after {
+      display: block;
+      width: 18px;
+      height: 2.4px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .menu-btn__bar {
+      position: relative;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+
+      &::before { top: -6px; }
+      &::after  { top: 6px; }
+    }
+
+    &.is-open .menu-btn__bar {
+      background: transparent;
+
+      &::before { transform: translateY(6px) rotate(45deg); }
+      &::after  { transform: translateY(-6px) rotate(-45deg); }
+    }
+
+    // 開いたメニュー（ナビのすぐ下に重ねる）
+    .menu-area {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      padding-bottom: 16px;
+      border-top: 1px solid var(--color-line);
+      background: var(--color-white);
+      box-shadow: 0 12px 24px rgb(var(--color-shadow) / 0.15);
+
+      // 後ろを暗くする（押すとメニューを閉じる）
+      &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 100vh;
+        background: rgb(var(--color-shadow) / 0.4);
+        cursor: pointer;
+      }
+    }
+
+    &.is-open .menu-area {
+      display: flex;
+    }
+
+    .menu {
+      flex-direction: column;
+      gap: 0;
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 52px;
+        padding: 0 20px;
+        border-bottom: 1px solid var(--color-line);
+        font-size: 15px;
+        color: var(--color-black);
+
+        &::after {
+          @include icon($icon-chevron, 18px);
+          color: var(--color-line-dark);
+        }
+
+        &:hover,
+        &[aria-current="true"] {
+          border-bottom-color: var(--color-line);
+        }
+
+        &[aria-current="true"] {
+          color: var(--color-accent);
+        }
+
+        &:active {
+          background: var(--color-bg-gray);
+        }
+      }
+    }
+
+    .btn-area {
+      margin: 16px 16px 0;
+    }
+
+    .tver-btn {
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      font-size: 15px;
+    }
+  }
+}

@@ -1,0 +1,132 @@
+//- ===== アイコン =====
+mixin icon-play
+  svg(width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true")
+    path(d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z")
+
+mixin icon-arrow(dir)
+  svg(width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+    path(d=dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7')
+
+//- 狭い画面の「次へ」で使う矢印（→）
+mixin icon-arrow-long
+  svg.icon-arrow-long(width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+    path(d="M5 12h14M13 6l6 6-6 6")
+
+mixin icon-trophy
+  svg(width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true")
+    path(d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v2H8v-2h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z")
+
+mixin icon-heart
+  svg(width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+    path(d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z")
+
+//- ===== カード1枚 =====
+mixin card(item, o)
+  - const descId = `${o.key}-${o.id}-desc`
+  - const isDetail = o.variant === 'detail'
+  li.card
+    a.card__link&attributes(itemLink(item, `slide_${o.key}`))
+      .card__media
+        img(
+          src=`${assets.base}images/items/${item.image}`
+          alt=""
+          width="640"
+          height="360"
+          loading=o.lazy ? 'lazy' : false
+          decoding="async"
+        )
+        span.card__play
+          +icon-play
+      if o.badge || (item.award && item.award.badge)
+        p.card__labels
+          if o.badge
+            span.card__badge(class=o.accent ? 'card__badge--accent' : false)= o.badge
+          if item.award && item.award.badge
+            span.card__award-badge
+              +icon-trophy
+              | #{item.award.badge}
+      h3.card__title= item.title
+      if item.award && item.award.text
+        p.card__award-text
+          +icon-trophy
+          | #{item.award.text}
+
+    if isDetail
+      .card__body
+        if item.description
+          p.card__desc(id=descId)= item.description
+          button.card__more(type="button" aria-expanded="false" aria-controls=descId hidden) もっと見る
+        if item.period
+          p.card__period
+            | 配信期間：#{item.period}
+            if item.tag
+              span.card__tag= item.tag
+            if item.notice
+              span.card__notice(class={ 'is-label-only': !item.notice.text, 'is-text-only': !item.notice.label })
+                if item.notice.label
+                  span.card__notice-label= item.notice.label
+                | #{item.notice.text}
+
+//- ===== スライダー1つ =====
+mixin slide(key)
+  - const s = sliders[key]
+  section.row(id=key aria-labelledby=`${key}-title`)
+    h2.row__title(id=`${key}-title`)
+      | #{s.title}
+      span.row__en(lang="en" class=s.accent ? 'row__en--accent' : false)= s.en
+
+    .slide
+      button.slide__btn.slide__btn--prev(type="button" aria-label=`前の${s.label}を表示`)
+        +icon-arrow('prev')
+      ul.slide__list
+        each ref, i in s.items
+          - const item = items[ref.id]
+          - if (!item) throw new Error(`作品ID「${ref.id}」が items.json にありません`)
+          +card(item, { key: key, id: ref.id, variant: s.variant, badge: ref.showBadge && item.badge, accent: s.accent, lazy: i >= 4 })
+      button.slide__btn.slide__btn--next(type="button" aria-label=`次の${s.label}を表示`)
+        +icon-arrow('next')
+        +icon-arrow-long
+
+//- ===== TVer特集ページへのボタン（帯・フッターで共通） =====
+mixin feature-btn(content)
+  a.feature-btn&attributes(extLink(tverUrl(content)))
+    img.feature-btn__logo(src=`${assets.base}images/tver-logo.png` alt="TVer" width="42" height="22")
+    | 特集ページはこちら
+
+//- ===== イチオシ枠（作品データは items.json から） =====
+mixin spot(id, o)
+  - const item = items[id]
+  - if (!item) throw new Error(`作品ID「${id}」が items.json にありません`)
+  - const titleId = `spot-${id}-title`
+  - const noticeText = item.spotNotice || (item.notice && item.notice.text)
+  section.spot-area(aria-labelledby=titleId)
+    .spot-area__inner
+      .spot-area__media
+        img(
+          src=`${assets.base}images/items/${item.image}`
+          alt=""
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        )
+      .spot-area__body
+        p.spot-area__label
+          span.spot-area__badge= o.badge
+          span(lang="en")= o.en
+        h2.spot-area__title(id=titleId)= item.title
+        if item.period
+          p.spot-area__period
+            if item.tag
+              span.spot-area__tag= item.tag
+            | 配信期間：#{item.period}
+        if item.notice || noticeText
+          - const noticeLabel = item.notice && item.notice.label
+          p
+            span.spot-area__notice(class={ 'is-label-only': !noticeText, 'is-text-only': !noticeLabel })
+              if noticeLabel
+                span.spot-area__notice-label= noticeLabel
+              | #{noticeText}
+        if item.description
+          p.spot-area__desc= item.description
+        a.spot-area__btn&attributes(itemLink(item, 'spot')) TVerで今すぐ見る

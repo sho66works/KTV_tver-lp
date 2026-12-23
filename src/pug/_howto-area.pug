@@ -1,0 +1,49 @@
+//- ===== お気に入り登録の方法 =====
+-
+  const howtoSteps = [
+    {
+      title: '見たい作品を選ぶ',
+      text: 'このページのラインナップから気になる作品をタップすると、TVerの番組ページが開きます。',
+      image: 'step1.svg',
+    },
+    {
+      title: '♡ お気に入りをタップ',
+      text: '番組ページにある「♡ お気に入り」ボタンをタップすれば登録完了です。',
+      image: 'step2.svg',
+    },
+    {
+      title: 'マイページでチェック',
+      text: 'お気に入りした番組は「マイページ」で確認できます。',
+      image: 'step3.svg',
+    },
+  ];
+
+//- 案内（改行は狭い画面だけで効く）
+.howto-intro
+  p.howto-intro__title 人気ドラマ・アニメを#[br]続々配信！
+  p.howto-intro__text
+    | 気になる作品をタップするとTVer再生ページへ移動します。#[br]
+    | 見逃したくない番組は#[strong 「♡ お気に入り登録」]がおすすめ！
+
+section#howto.howto-area(aria-labelledby="howto-title")
+  .howto-area__inner
+    .howto-area__head
+      h2#howto-title.howto-area__title
+        +icon-heart
+        | TVerお気に入り登録の方法
+      p.howto-area__lead 登録しておけば、マイページですぐにチェックできます。
+
+    ol.howto-area__steps
+      each step in howtoSteps
+        li.step
+          .step__figure
+            img(
+              src=`${assets.base}images/howto/${step.image}`
+              alt=""
+              width="160"
+              height="160"
+              loading="lazy"
+              decoding="async"
+            )
+          h3.step__title= step.title
+          p.step__text= step.text
