@@ -8,18 +8,23 @@ const pug     = require('gulp-pug');
 const autoprefixer = require('gulp-autoprefixer').default;
 const uglify  = require('gulp-uglify');
 const browserSync = require('browser-sync');
+const fs = require('fs');
+const admin = require('./admin/server');
 
 //setting : paths
 const paths = {
-  'root'    : './dist/',
+  'root'    : './public_html/',
   'pug'     : './src/pug/**/*.pug',
   'pugPages': ['./src/pug/**/*.pug', '!./src/pug/**/_*.pug'],
-  'html'    : './dist/**/*.html',
-  'htmlDist': './dist/',
+  'html'    : './public_html/**/*.html',
+  'htmlDist': './public_html/',
+  'data'    : './src/data/items.json',
+  'imgSrc'  : './src/images/**/*',
+  'imgDist' : './public_html/images/',
   'cssSrc'  : './src/scss/**/*.scss',
-  'cssDist'   : './dist/css/',
+  'cssDist'   : './public_html/css/',
   'jsSrc' : './src/js/**/*.js',
-  'jsDist': './dist/js/'
+  'jsDist': './public_html/js/'
 }
 
 //gulpコマンドの省略
@@ -44,12 +49,15 @@ task('sass', function () {
 
 //Pug
 task('pug', function () {
+  // 作品データ。テンプレートの中で items・sliders として使える
+  const { items, sliders } = JSON.parse(fs.readFileSync(paths.data, 'utf8'));
   return (
     src(paths.pugPages, { since: undefined })
       .pipe(plumber({ errorHandler: notify.onError("Error: <%= error.message %>") }))
       .pipe(pug({
         pretty: true,
-        basedir: "./src/pug"
+        basedir: "./src/pug",
+        locals: { items, sliders }
       }))
       .pipe(dest(paths.htmlDist))
   );
@@ -65,14 +73,28 @@ task('js', function () {
   );
 });
 
+// 画像（そのままコピー）
+task('images', function () {
+  return src(paths.imgSrc, { encoding: false }).pipe(dest(paths.imgDist));
+});
+
 // browser-sync
 task('browser-sync', () => {
   return browserSync.init({
       server: {
-          baseDir: paths.root
+          baseDir: paths.root,
+          // 公開URLと同じ /tver-lp/ で public_html の中身を表示する
+          routes: { '/tver-lp': paths.root }
       },
       port: 8080,
+      startPath: '/tver-lp/',
+      // 管理画面（このMacからだけ開ける。public_html には出力しない）
+      middleware: [{ route: '/admin', handle: admin }],
+      // 保存のたびに管理画面まで再読み込みされないようにする
+      snippetOptions: { ignorePaths: ['admin', 'admin/**'] },
       reloadOnRestart: true
+  }, (err, bs) => {
+    if (!err) console.log(`管理画面：http://localhost:${bs.options.get('port')}/admin/`);
   });
 });
 
@@ -86,9 +108,10 @@ task('reload', (done) => {
 task('watch', (done) => {
   watch([paths.cssSrc], series('sass', 'reload'));
   watch([paths.jsSrc], series('js', 'reload'));
-  watch(paths.pug, series('pug', 'reload'));
+  watch([paths.pug, paths.data], series('pug', 'reload'));
+  watch([paths.imgSrc], series('images', 'reload'));
   done();
 });
 
-task('build', parallel('sass', 'pug', 'js'));
+task('build', parallel('sass', 'pug', 'js', 'images'));
 task('default', series('build', parallel('watch', 'browser-sync')));
