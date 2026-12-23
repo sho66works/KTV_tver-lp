@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>作品管理｜カンテレ名作コレクション</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1>作品管理</h1>
+    <nav class="tabs" aria-label="画面の切り替え">
+      <button type="button" data-view="items" aria-pressed="true">作品</button>
+      <button type="button" data-view="sliders" aria-pressed="false">スライダー</button>
+    </nav>
+    <p class="status" id="status" role="status"></p>
+    <a href="/tver-lp/" target="lp-preview">LPを見る</a>
+    <button type="button" class="primary" id="save" disabled>保存</button>
+  </header>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <main>
+    <section class="items" id="view-items" aria-label="作品">
+      <div class="items__side">
+        <div class="items__tools">
+          <input type="search" id="search" placeholder="作品を検索" aria-label="作品を検索">
+          <button type="button" id="add">＋ 追加</button>
+        </div>
+        <ul class="items__list" id="item-list"></ul>
+      </div>
+
+      <form class="editor" id="editor" autocomplete="off" hidden>
+        <div class="editor__head">
+          <p>ID：<code id="item-id"></code></p>
+          <button type="button" class="danger" id="delete">この作品を削除</button>
+        </div>
+        <p class="hint" id="fixed-note" hidden>ヒーローかイチオシ枠で使っている作品です。ヒーローの画像と文章、イチオシ枠のバッジは固定なので、ここで変えても反映されません。</p>
+
+        <fieldset>
+          <legend>基本</legend>
+          <div class="image-field">
+            <img id="preview" alt="" width="320" height="180">
+            <div>
+              <label>画像<select data-field="image" id="image-select"></select></label>
+              <label class="file">新しい画像を追加<input type="file" id="upload" accept=".jpg,.jpeg,.png,.webp,.avif"></label>
+              <p class="hint">16:9（横1280px以上）がおすすめです。ファイル名は半角英数字にしてください。</p>
+            </div>
+          </div>
+          <label>タイトル<input type="text" data-field="title"></label>
+          <label>概要<textarea data-field="description" rows="5"></textarea></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>配信・ラベル</legend>
+          <div class="cols">
+            <label>配信期間<input type="text" data-field="period" placeholder="12/7〜3/31"></label>
+            <label>限定タグ<input type="text" data-field="tag" list="list-tag" placeholder="1週間限定"></label>
+            <label>バッジ<input type="text" data-field="badge" list="list-badge" placeholder="イチオシ"></label>
+          </div>
+          <p class="hint">バッジを表示するかどうかは、「スライダー」の画面で枠ごとに選びます。「イチオシ」以外の文言にしたいときだけ、ここで変えてください。</p>
+          <div class="cols">
+            <label>放送エリアなどのラベル<input type="text" data-field="notice.label" list="list-label" placeholder="地上波"></label>
+            <label class="wide">放送のお知らせ<input type="text" data-field="notice.text" placeholder="新シーズン 1/4（月）〜"></label>
+          </div>
+          <label id="spot-notice" hidden>放送のお知らせ（イチオシ枠用）<input type="text" data-field="spotNotice" placeholder="空欄なら、上の「放送のお知らせ」と同じ文になります"></label>
+          <div class="cols">
+            <label>受賞バッジ（作品名の上）<input type="text" data-field="award.badge" placeholder="民放連賞 最優秀賞"></label>
+            <label class="wide">受賞の説明（作品名の下）<input type="text" data-field="award.text" placeholder="2026年 日本民間放送連盟賞 テレビドラマ部門 最優秀賞"></label>
+          </div>
+          <p class="hint">空欄の項目は表示されません。受賞の表示が出るのは、スライダーの中だけです。</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>リンク</legend>
+          <label>リンクURL<input type="url" data-field="url" placeholder="https://tver.jp/series/…"></label>
+          <div class="schedule" role="group" aria-labelledby="schedule-title">
+            <p class="schedule__title" id="schedule-title">リンクの切り替え（日本時間）</p>
+            <ol class="schedule__list" id="schedule"></ol>
+            <button type="button" id="schedule-add">＋ 切り替えを追加</button>
+          </div>
+          <p class="hint">日時になると、公開中のLPのリンク先が自動で切り替わります。URLを空欄にした行は、上のリンクURLに戻します。最後の行のあとは、そのURLのままです。UTMパラメータは自動で付きます。</p>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="sliders" id="view-sliders" aria-label="スライダー" hidden></section>
+  </main>
+
+  <dialog id="add-dialog">
+    <form id="add-form" autocomplete="off">
+      <h2>作品を追加</h2>
+      <label>ID（半角英数字・あとから変更できません）
+        <input type="text" id="new-id" required pattern="[a-z][a-z0-9_\-]*" placeholder="unmet" title="半角の英小文字で始め、英小文字・数字・-・_ だけにしてください">
+      </label>
+      <label>タイトル<input type="text" id="new-title" required></label>
+      <div class="dialog__buttons">
+        <button type="button" id="add-cancel">キャンセル</button>
+        <button type="submit" class="primary">追加</button>
+      </div>
+    </form>
+  </dialog>
+
+  <datalist id="list-tag"></datalist>
+  <datalist id="list-badge"></datalist>
+  <datalist id="list-label"></datalist>
+</body>
+</html>
