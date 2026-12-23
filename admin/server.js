@@ -51,19 +51,17 @@ const listImages = () =>
   fs.readdirSync(IMAGE_DIR).filter((name) => IMAGE_NAME.test(name)).sort();
 
 // ヒーローとイチオシ枠で使っている作品（Pugに直接書いてあるので、削除するとビルドできなくなる）
-function fixedIds(items, pattern = /\bitems\.([\w-]+)|\+spot\(\s*['"]([\w-]+)['"]/g) {
+function fixedIds(items, files = fs.readdirSync(PUG_DIR).filter((name) => name.endsWith('.pug'))) {
   const ids = new Set();
-  fs.readdirSync(PUG_DIR).filter((name) => name.endsWith('.pug')).forEach((name) => {
+  files.forEach((name) => {
     const text = fs.readFileSync(path.join(PUG_DIR, name), 'utf8');
-    for (const m of text.matchAll(pattern)) {
-      ids.add(m[1] || m[2]);
-    }
+    for (const m of text.matchAll(/\bitems\.([\w-]+)/g)) ids.add(m[1]);
   });
   return [...ids].filter((id) => Object.hasOwn(items, id)); // 「items.json」など作品以外の一致を除く
 }
 
 // イチオシ枠で使っている作品だけ
-const spotIds = (items) => fixedIds(items, /\+spot\(\s*['"]([\w-]+)['"]/g);
+const spotIds = (items) => fixedIds(items, ['_spot-area.pug']);
 
 const isUrl = (value) => {
   try {

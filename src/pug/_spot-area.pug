@@ -1,0 +1,37 @@
+//- ===== イチオシ枠 =====
+//- 作品名・説明・URLなどは items.json（管理画面）から。作品を替えるときは items.marriage を書き換える
+-
+  const spot = items.marriage;
+  const spotNoticeLabel = spot.notice && spot.notice.label;
+  const spotNoticeText = spot.spotNotice || (spot.notice && spot.notice.text);
+
+section.spot-area(aria-labelledby="spot-title")
+  .spot-area__inner
+    .spot-area__media
+      img(
+        src=`${assets.base}images/items/${spot.image}`
+        alt=""
+        width="640"
+        height="360"
+        loading="lazy"
+        decoding="async"
+      )
+    .spot-area__body
+      p.spot-area__label
+        span.spot-area__badge イチオシ
+        span(lang="en") ANIME
+      h2.spot-area__title#spot-title= spot.title
+      if spot.period
+        p.spot-area__period
+          if spot.tag
+            span.spot-area__tag= spot.tag
+          | 配信期間：#{spot.period}
+      if spotNoticeLabel || spotNoticeText
+        p
+          span.spot-area__notice(class={ 'is-label-only': !spotNoticeText, 'is-text-only': !spotNoticeLabel })
+            if spotNoticeLabel
+              span.spot-area__notice-label= spotNoticeLabel
+            | #{spotNoticeText}
+      if spot.description
+        p.spot-area__desc= spot.description
+      a.spot-area__btn&attributes(itemLink(spot, 'spot')) TVerで今すぐ見る
