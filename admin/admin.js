@@ -41,6 +41,7 @@ function showError(message) {
 
 const imageUrl = (name) => (name ? `images/${encodeURIComponent(name)}` : '');
 const thumb = (item) => el('img', { className: 'thumb', src: imageUrl(item.image), alt: '', loading: 'lazy', draggable: false });
+const titleText = (item) => (item.title || '').replace(/\n/g, ''); // 一覧などでは改行をつなげて表示する
 const isDirty = () => JSON.stringify(data) !== savedText;
 
 function changed() {
@@ -53,7 +54,7 @@ function changed() {
 function renderList() {
   const word = $('#search').value.trim().toLowerCase();
   const rows = Object.entries(data.items)
-    .filter(([id, item]) => `${id} ${item.title || ''}`.toLowerCase().includes(word))
+    .filter(([id, item]) => `${id} ${titleText(item)}`.toLowerCase().includes(word))
     .map(([id, item]) => {
       const used = Object.values(data.sliders)
         .filter((s) => s.items.some((ref) => ref.id === id))
@@ -61,7 +62,7 @@ function renderList() {
       const button = el('button', { type: 'button' },
         thumb(item),
         el('span', {},
-          el('span', { className: 'name', textContent: item.title || '（タイトル未入力）' }),
+          el('span', { className: 'name', textContent: titleText(item) || '（タイトル未入力）' }),
           el('span', { className: 'sub', textContent: used.join('・') || 'スライダー未掲載' })));
       if (id === selected) button.setAttribute('aria-current', 'true');
       button.addEventListener('click', () => select(id));
@@ -216,7 +217,7 @@ $('#upload').addEventListener('change', async (e) => {
 });
 
 $('#delete').addEventListener('click', () => {
-  if (!confirm(`「${data.items[selected].title || selected}」を削除しますか？\nスライダーからも外れます。保存するまでは確定しません。`)) return;
+  if (!confirm(`「${titleText(data.items[selected]) || selected}」を削除しますか？\nスライダーからも外れます。保存するまでは確定しません。`)) return;
   delete data.items[selected];
   Object.values(data.sliders).forEach((s) => {
     s.items = s.items.filter((ref) => ref.id !== selected);
@@ -254,7 +255,7 @@ function renderSliders() {
 
     s.items.forEach((ref, i) => {
       const item = data.items[ref.id];
-      const name = item.title || ref.id;
+      const name = titleText(item) || ref.id;
       const move = (to) => {
         s.items.splice(to, 0, s.items.splice(i, 1)[0]);
         update();
@@ -319,7 +320,7 @@ function renderSliders() {
     const rest = Object.entries(data.items).filter(([id]) => !s.items.some((ref) => ref.id === id));
     const add = el('select', { disabled: !rest.length },
       el('option', { value: '', textContent: '選ぶと一番下に追加されます' }),
-      ...rest.map(([id, item]) => el('option', { value: id, textContent: item.title || id })));
+      ...rest.map(([id, item]) => el('option', { value: id, textContent: titleText(item) || id })));
     add.addEventListener('change', () => { s.items.push({ id: add.value }); update(); });
 
     return el('section', { className: 'slider', id: `slider-${key}` },

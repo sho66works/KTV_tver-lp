@@ -31,9 +31,7 @@ p, h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
-p {
-  text-wrap: pretty;
-}
+// p の text-wrap: pretty は使わない（Safari で行の右側が大きく余るため）
 
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;

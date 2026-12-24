@@ -51,7 +51,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.1em;
     color: var(--color-gray);
@@ -66,7 +66,7 @@
   }
 
   &__title {
-    font-size: clamp(24px, 2.6vw, 32px);
+    font-size: clamp(26px, 2.8vw, 34px);
     font-weight: 900;
     line-height: 1.3;
     color: var(--color-black);
@@ -77,7 +77,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--color-gray);
   }
@@ -87,7 +87,7 @@
     border-radius: 4px;
     background: var(--color-black);
     color: var(--color-white);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   // 地上波の放送情報
@@ -99,7 +99,7 @@
     border-radius: 999px;
     background: var(--color-accent-light);
     color: var(--color-accent-dark);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 1.5;
 
@@ -118,12 +118,11 @@
     border-radius: 999px;
     background: var(--color-accent);
     color: var(--color-white);
-    font-size: 10px;
     letter-spacing: 0.06em;
   }
 
   &__desc {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.75;
     color: var(--color-gray);
   }
@@ -137,7 +136,7 @@
     border-radius: 999px;
     background: var(--color-accent);
     color: var(--color-white);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     text-decoration: none;
     transition: filter 0.2s, transform 0.15s;
@@ -182,7 +181,7 @@
 
     &__label {
       margin-top: 4px;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     &__badge {
@@ -190,27 +189,19 @@
     }
 
     &__title {
-      font-size: 22px;
+      font-size: 24px;
     }
 
     &__period {
-      font-size: 12px;
+      font-size: 13px;
     }
 
     &__tag {
-      font-size: 10px;
-    }
-
-    &__notice {
-      font-size: 11px;
-    }
-
-    &__notice-label {
-      font-size: 9px;
+      font-size: 12px;
     }
 
     &__desc {
-      font-size: 13px;
+      font-size: 15px;
       line-height: 1.7;
     }
 
@@ -218,7 +209,7 @@
       justify-content: center;
       align-self: stretch;
       margin-top: 2px;
-      font-size: 16px;
+      font-size: 17px;
     }
   }
 }

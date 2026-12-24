@@ -38,25 +38,25 @@
 
   &__title {
     margin: 0;
-    font-size: clamp(20px, 2.2vw, 26px);
+    font-size: clamp(22px, 2.4vw, 28px);
     font-weight: 900;
     line-height: 1.4;
     color: var(--color-black);
 
     @include sm {
-      font-size: 19px;
+      font-size: 20px;
     }
   }
 
   &__text {
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     line-height: 1.8;
     color: var(--color-gray);
 
     @include sm {
-      font-size: 13px;
+      font-size: clamp(12px, 3.3vw, 15px); // 1行に収まるように画面幅に合わせる
     }
 
     strong {
@@ -92,7 +92,7 @@
     align-items: center;
     gap: 8px;
     margin: 0;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 900;
     color: var(--color-black);
 
@@ -104,7 +104,7 @@
 
   &__lead {
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     line-height: 1.7;
     color: var(--color-gray);
@@ -153,7 +153,7 @@
       border-radius: 50%;
       background: var(--color-accent);
       color: var(--color-white);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
     }
 
@@ -166,14 +166,14 @@
 
   &__title {
     margin: 0;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 900;
     color: var(--color-black);
   }
 
   &__text {
     margin: 0;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--color-gray);
   }
@@ -198,7 +198,7 @@
 
     &__title {
       gap: 6px;
-      font-size: 18px;
+      font-size: 19px;
 
       svg {
         width: 20px;
@@ -207,7 +207,7 @@
     }
 
     &__lead {
-      font-size: 12px;
+      font-size: clamp(12px, 3.2vw, 15px); // 1行に収まるように画面幅に合わせる
     }
 
     &__steps {
@@ -234,7 +234,7 @@
         left: 6px;
         width: 24px;
         height: 24px;
-        font-size: 13px;
+        font-size: 15px;
       }
 
       img {
@@ -245,12 +245,12 @@
 
     &__title {
       grid-row: 2;
-      font-size: 15px;
+      font-size: clamp(15px, 4.2vw, 16px);
     }
 
     &__text {
       grid-row: 3;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.65;
     }
   }

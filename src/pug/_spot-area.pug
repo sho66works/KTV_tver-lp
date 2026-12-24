@@ -20,7 +20,7 @@ section.spot-area(aria-labelledby="spot-title")
       p.spot-area__label
         span.spot-area__badge イチオシ
         span(lang="en") ANIME
-      h2.spot-area__title#spot-title= spot.title
+      h2.spot-area__title#spot-title= titleText(spot)
       if spot.period
         p.spot-area__period
           if spot.tag

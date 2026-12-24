@@ -83,12 +83,14 @@ function normalize(input) {
   }
 
   Object.entries(input.items).forEach(([id, raw]) => {
-    const name = `「${text(raw.title) || id}」`;
+    const name = `「${text(raw.title).replace(/\n/g, '') || id}」`;
     const item = { ...raw };
     ['title', 'image', 'url', 'description', 'period', 'badge', 'tag', 'spotNotice'].forEach((key) => {
       item[key] = text(raw[key]);
       if (!item[key]) delete item[key];
     });
+    // 作品名は改行できる。空の行は取り除く
+    if (item.title) item.title = item.title.split(/\r?\n/).filter((line) => line.trim()).join('\n');
 
     if (!ITEM_ID.test(id)) errors.push(`${name}：IDは半角の英小文字で始め、英小文字・数字・-・_ だけにしてください`);
     if (!item.title) errors.push(`${name}：タイトルを入力してください`);

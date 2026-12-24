@@ -16,13 +16,13 @@
     gap: 10px;
     margin: 0;
     padding: 0 var(--gut);
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 900;
     color: var(--color-black);
   }
 
   &__en {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--color-gray);
@@ -164,7 +164,7 @@
     border-radius: 4px;
     background: var(--color-black);
     color: var(--color-white);
-    font-size: 11px;
+    font-size: 13px; // 受賞バッジと同じ大きさ
     font-weight: 700;
     letter-spacing: 0.04em;
 
@@ -181,7 +181,7 @@
     border-radius: 4px;
     background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
     color: var(--color-gold-black);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 900;
     letter-spacing: 0.02em;
   }
@@ -193,7 +193,7 @@
     gap: 4px;
     margin: 4px 2px 0;
     color: var(--color-gold-dark);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.5;
   }
@@ -233,12 +233,20 @@
     display: -webkit-box;
     margin: 10px 2px 0;
     overflow: hidden;
-    font-size: 15px;
+    // 1行に収まらない作品名は、14pxまで小さくして収める。14pxでも収まらないときは16pxのまま折り返す
+    // --fit は1行に収まる文字サイズ（カードの幅 ÷ 作品名の長さ。--len は _mixins.pug で付けている）
+    --fit: calc((var(--card-w) - 4px) * 0.99 / var(--len));
+    font-size: min(16px, max(var(--fit), (14px - var(--fit)) * 1000));
     font-weight: 700;
     line-height: 1.45;
     color: var(--color-black);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
+
+    // 管理画面で改行を入れた作品名は、後ろの行が隠れないように省略しない
+    &.has-break {
+      display: block;
+    }
   }
 
   &__labels + &__title {
@@ -257,7 +265,7 @@
     display: -webkit-box;
     margin: 0;
     overflow: hidden;
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.6;
     color: var(--color-gray);
     -webkit-box-orient: vertical;
@@ -272,7 +280,7 @@
     padding: 0;
     border: 0;
     background: none;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--color-accent);
     cursor: pointer;
@@ -297,7 +305,7 @@
     align-items: center;
     gap: 6px;
     margin: 2px 0 0;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--color-gray);
   }
@@ -310,7 +318,7 @@
     border-radius: 999px;
     background: var(--color-accent-light);
     color: var(--color-accent-dark);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.5;
 
     &.is-label-only {
@@ -328,7 +336,6 @@
     border-radius: 999px;
     background: var(--color-accent);
     color: var(--color-white);
-    font-size: 9px;
     letter-spacing: 0.06em;
   }
 
@@ -337,7 +344,7 @@
     border-radius: 4px;
     background: var(--color-black);
     color: var(--color-white);
-    font-size: 11px;
+    font-size: 12px;
   }
 }
 
@@ -363,12 +370,12 @@
     }
 
     &__title {
-      font-size: 18px;
+      font-size: 19px;
       gap: 8px;
     }
 
     &__en {
-      font-size: 11px;
+      font-size: 12px;
     }
   }
 
@@ -407,11 +414,11 @@
     }
 
     &__badge {
-      font-size: 10px;
+      font-size: 12px;
     }
 
     &__award-badge {
-      font-size: 11px;
+      font-size: 12px;
 
       svg {
         width: 13px;
@@ -421,7 +428,7 @@
 
     &__award-text {
       margin-top: 3px;
-      font-size: 10px;
+      font-size: 12px;
 
       svg {
         width: 12px;
@@ -436,27 +443,14 @@
 
     &__title {
       margin-top: 8px;
-      font-size: 14px;
     }
 
     &__labels + &__title {
       margin-top: 5px;
     }
 
-    &__period {
-      font-size: 11px;
-    }
-
-    &__notice {
-      font-size: 10px;
-    }
-
-    &__notice-label {
-      font-size: 8px;
-    }
-
     &__tag {
-      font-size: 10px;
+      font-size: 12px;
     }
   }
 }

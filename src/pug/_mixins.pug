@@ -45,7 +45,12 @@ mixin card(item, o)
             span.card__award-badge
               +icon-trophy
               | #{item.award.badge}
-      h3.card__title= item.title
+      - const lines = titleLines(item)
+      h3.card__title(class={ 'has-break': lines.length > 1 } style=`--len: ${Math.max(...lines.map(textLength)).toFixed(2)}`)
+        each line, i in lines
+          if i
+            br
+          = line
       if item.award && item.award.text
         p.card__award-text
           +icon-trophy

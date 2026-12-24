@@ -52,6 +52,17 @@
   // 例：tverUrl('nav') / tverUrl('footer')
   const tverUrl = (content) => withUtm(targetUrl, content);
 
+  // 作品名の改行（管理画面で入れたもの）。カードでは行ごとに分けて <br> で改行し、ほかの場所では1行につなげる
+  const titleLines = (item) => item.title.split('\n').map((line) => line.trim());
+  const titleText = (item) => item.title.replace(/\n/g, '');
+
+  // 1行の長さの目安（全角の文字を1とする）。カードの作品名の文字サイズを決めるのに使う（_slide.scss の --len）
+  const textLength = (text) => [...text].reduce((sum, c) => {
+    if (c > '~') return sum + 1;             // 全角
+    if (/[ iIjl.,:;!|']/.test(c)) return sum + 0.3;
+    return sum + (/[A-Zmw]/.test(c) ? 0.68 : 0.58);
+  }, 0);
+
   // 外部サイトへのリンクの属性（新しいタブで開く）
   // 例：a&attributes(extLink(tverUrl('nav')))
   //   → <a href="…" target="_blank" rel="noopener">
